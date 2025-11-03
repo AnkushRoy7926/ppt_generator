@@ -176,7 +176,7 @@ def build_presentation(
     csv_path="data.csv",
     output_path="final_output.pptx",
     font_ttf_path=None,          # e.g., "MyFont.ttf"
-    font_name_fallback=None,     # e.g., "Calibri"
+    font_name_fallback="Calibri",     # e.g., "Calibri"
     font_size_pt=32,             # e.g., 32
 ):
     # Build inside the template to preserve master/layout inheritance paths
@@ -246,11 +246,23 @@ def build_presentation(
 
 
 if __name__ == "__main__":
+
+    l = ["template", "csv", "output", "font"]
+    list_of_paths = []
+
+    for i in l:
+
+        path_var = input(f"Enter the path to {i} file: ")
+        list_of_paths.append(path_var)
+
+    font_size = input("Enter font size: ")
+
+
     build_presentation(
-        template_path="template.pptx",
-        csv_path="data.csv",
-        output_path="final_output.pptx",
-        font_ttf_path="MyFont.ttf",       # set to your TTF path or None
-        font_name_fallback="Calibri",     # used if TTF not provided/parsed
-        font_size_pt=32,                  # adjust size as needed
+        template_path=list_of_paths[0] if list_of_paths[0]!="" else "./template.pptx",
+        csv_path=list_of_paths[1] if list_of_paths[1]!="" else "./data.csv",
+        output_path=list_of_paths[2] if list_of_paths[2]!="" else "./output.pptx",
+        font_ttf_path=list_of_paths[3] if list_of_paths[3]!="" else None,       
+        font_name_fallback="Calibri",  
+        font_size_pt=font_size,                  
     )
