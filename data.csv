@@ -1,0 +1,9 @@
+type,text,does_this_contain_pic,pic_url_1,pic_url_2,pic_url_3,pic_url_4
+round,General Knowledge,true,https://example.com/image1.jpg,,,,
+question,What is the capital of France?,false,,,,,
+safety,Please follow all lab safety rules,false,,,,,
+answer,Paris,false,,,,,
+round,Science,false,,,,,
+question,What is H2O commonly known as?,false,,,,,
+safety,Please follow all lab safety rules,false,,,,,
+answer,Water,false,,,,,
